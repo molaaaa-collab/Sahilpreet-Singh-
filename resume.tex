@@ -61,11 +61,11 @@ B.Tech Electrical and Electronics candidate focused on power hardware: hybrid PC
 \section{Technical Skills}
 \begin{itemize}[leftmargin=0.15in, label={}, itemsep=1pt, topsep=1pt, parsep=0pt, partopsep=0pt]
   \small
-  \item \textbf{Power Electronics:} Hybrid PCU (PV, battery, grid, inverter V\&I), 3-phase DC--AC inverter model, hysteresis current control, PWM, MOSFET gate drive
+  \item \textbf{Power Electronics:} Hybrid PCU (PV, battery, grid, inverter V\&I), 40\,kHz boost, P\&O MPPT, PWM, MOSFET gate drive, hysteresis current control
   \item \textbf{Analog:} Op-amp and transimpedance amplifiers, photodiode front-ends, signal conditioning, ADC interfaces; \mbox{PSpice for TI} (Monte Carlo, temperature, AC)
   \item \textbf{Control \& Simulation:} MATLAB/Simulink, Simscape Electrical, transfer-function design, field-oriented control, closed-loop speed and levelling
-  \item \textbf{Lab \& PCB:} Oscilloscope (DSO/CRO), reference energy meters, KiCad, Docklight, ST-Link/SWD, Git, Python
-  \item \textbf{Embedded \& Test:} STM32 (ARM Cortex-M4), ESP32, Quectel EC200U; C, Embedded C, C++, Rust; UART, RS-232, RS-485, Modbus RTU, I\textsuperscript{2}C, SPI
+  \item \textbf{Lab \& PCB:} Oscilloscope (DSO/CRO), multimeter, reference energy meters, KiCad, Docklight, ST-Link/SWD, Git
+  \item \textbf{Embedded \& Test:} STM32 (ARM Cortex-M4), ESP32, Arduino Nano, Quectel EC200U; C, Embedded C, C++; UART, RS-232, RS-485, Modbus RTU, I\textsuperscript{2}C, SPI
 \end{itemize}
 
 \section{Experience}
@@ -80,6 +80,12 @@ B.Tech Electrical and Electronics candidate focused on power hardware: hybrid PC
 \end{itemize}
 
 \section{Projects}
+\resumeProject{MPPT Solar Battery Charger}{Arduino Nano, TC4420, IRLZ44N}
+\begin{itemize}[leftmargin=0.15in, itemsep=1pt, topsep=1pt, parsep=0pt, partopsep=0pt]
+  \resumeItem{Built a 5\,V$\rightarrow$12\,V, 40\,kHz PWM boost (IRLZ44N, TC4420 gate driver) with ACS712 current and voltage sensing.}
+  \resumeItem{Perturb-and-observe MPPT on an Arduino Nano charged a 12\,V lead-acid battery from a 2.5\,W / 5\,V panel, \mbox{with battery protection and monitoring firmware.}}
+\end{itemize}
+
 \resumeProject{Inverter Drive --- Vector Control (VFOC)}{MATLAB/Simulink, Simscape Electrical}
 \begin{itemize}[leftmargin=0.15in, itemsep=1pt, topsep=1pt, parsep=0pt, partopsep=0pt]
   \resumeItem{Modeled a DC--AC inverter drive for a vector-controlled 3-phase induction motor: hysteresis current control, dq$\rightarrow$abc transforms, an open-loop flux estimator from stator voltage and current, and a speed-loop transfer function.}
@@ -90,11 +96,6 @@ B.Tech Electrical and Electronics candidate focused on power hardware: hybrid PC
 \begin{itemize}[leftmargin=0.15in, itemsep=1pt, topsep=1pt, parsep=0pt, partopsep=0pt]
   \resumeItem{Simulated the receiver in PSpice for TI: photodiode, OPA320 transimpedance amplifier, and MCU ADC. Monte Carlo, temperature, and AC analysis checked null balance, a $\pm 12.7^{\circ}$\hspace{0.35em}linear range, and per-unit calibration.}
   \resumeItem{After the analog gain redesign, closed the loop on an STM32G473: 12-bit ADC/DMA at 1\,kHz, IR laser transmitter/receiver, PWM drive, EEPROM calibration, and closed-loop levelling.}
-\end{itemize}
-
-\resumeProject{Secure Firmware Delivery}{Rust, probe-rs, STM32}
-\begin{itemize}[leftmargin=0.15in, itemsep=1pt, topsep=1pt, parsep=0pt, partopsep=0pt]
-  \resumeItem{Flashed STM32 images from an AES-256-GCM vault through a Rust agent over ST-Link/SWD, decrypting only in memory, with license-gated sessions, SHA-256 checks, and RDP option bytes.}
 \end{itemize}
 
 \section{Achievements}
