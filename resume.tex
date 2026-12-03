@@ -1,0 +1,107 @@
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage[letterpaper, left=0.55in, right=0.55in, top=0.5in, bottom=0.5in]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fontawesome5}
+\usepackage[T1]{fontenc}
+
+\pagestyle{empty}
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+\setlength{\parindent}{0pt}
+
+\titleformat{\section}{%
+  \vspace{0pt}\scshape\raggedright\large
+}{}{0em}{}[\titlerule\vspace{1pt}]
+\titlespacing*{\section}{0pt}{5pt}{2pt}
+
+\newcommand{\resumeItem}[1]{\item\small #1}
+
+\newcommand{\resumeSubheading}[4]{%
+  \vspace{1pt}%
+  \begin{tabular*}{\textwidth}[t]{l@{\extracolsep{\fill}}r}
+    \textbf{#1} & #2 \\
+    \textit{\small #3} & \textit{\small #4} \\
+  \end{tabular*}\vspace{1pt}%
+}
+
+\newcommand{\resumeProject}[2]{%
+  \vspace{2pt}%
+  \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+    \textbf{#1} & \textit{\small #2} \\
+  \end{tabular*}\vspace{0pt}%
+}
+
+\begin{document}
+
+\begin{center}
+  {\Huge \scshape Sahilpreet Singh}\\[3pt]
+  \small
+  \faPhone\ +91 77195-05915 \quad
+  \href{mailto:sahilpreetsingh.bt23ele@pec.edu.in}{\faEnvelope\ \underline{sahilpreetsingh.bt23ele@pec.edu.in}} \quad
+  \href{https://www.linkedin.com/in/sahilpreet-singh-pannu-262087219/}{\faLinkedin\ \underline{LinkedIn}}
+\end{center}
+\vspace{-6pt}
+
+\section{Profile}
+B.Tech Electrical and Electronics candidate focused on power hardware: hybrid PCU calibration, oscilloscope debug, op-amp front-ends, and inverter current control, with STM32/ESP32 firmware for bring-up and test.
+
+\section{Education}
+\resumeSubheading
+  {Punjab Engineering College, Chandigarh}{Expected May 2027}
+  {B.Tech in Electrical and Electronics Engineering}{CGPA: 7.67 / 10}
+\vspace{1pt}
+\textbf{CBSE Board}\\
+\small Class X (2020) --- 87.2\% \quad Class XII (2022) --- 90.4\%
+
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0.15in, label={}, itemsep=1pt, topsep=1pt, parsep=0pt, partopsep=0pt]
+  \small
+  \item \textbf{Power Electronics:} Hybrid PCU (PV, battery, grid, inverter V\&I), 3-phase DC--AC inverter model, hysteresis current control, PWM, MOSFET gate drive
+  \item \textbf{Analog:} Op-amp and transimpedance amplifiers, photodiode front-ends, signal conditioning, ADC interfaces; \mbox{PSpice for TI} (Monte Carlo, temperature, AC)
+  \item \textbf{Control \& Simulation:} MATLAB/Simulink, Simscape Electrical, transfer-function design, field-oriented control, closed-loop speed and levelling
+  \item \textbf{Lab \& PCB:} Oscilloscope (DSO/CRO), reference energy meters, KiCad, Docklight, ST-Link/SWD, Git, Python
+  \item \textbf{Embedded \& Test:} STM32 (ARM Cortex-M4), ESP32, Quectel EC200U; C, Embedded C, C++, Rust; UART, RS-232, RS-485, Modbus RTU, I\textsuperscript{2}C, SPI
+\end{itemize}
+
+\section{Experience}
+\resumeSubheading
+  {Statcon Electronics India Limited}{Jan 2026 -- Jul 2026}
+  {Hardware \& Embedded Intern}{}
+\begin{itemize}[leftmargin=0.15in, itemsep=1.5pt, topsep=1pt, parsep=0pt, partopsep=0pt]
+  \resumeItem{Automated hybrid-PCU calibration (PV, battery, grid, and inverter voltage and current) against reference energy meters over RS-485/Modbus. EEPROM factors and fault handling cut commissioning from \mbox{\textbf{25--30 min $\rightarrow$ 2--3 min}}.}
+  \resumeItem{Debugged a solar-inverter monitor with a DSO/CRO. An EN-pin RC delay and a watchdog cleared post power-cycle failures; RMS cloud publish, remote settings, and EEPROM/display sync were then checked on the board.}
+  \resumeItem{Brought up STM32 Modbus RTU to the inverter and restored UART/MAX232 communication across PCB revisions. Integrated a Quectel EC200U (GPRS/AT, JSON) so the unit could report remotely.}
+  \resumeItem{Built production-test apps for the PCU: reports and \textbf{44} remote settings, with a serial packet protocol and input checks so every unit was measured the same way.}
+\end{itemize}
+
+\section{Projects}
+\resumeProject{Inverter Drive --- Vector Control (VFOC)}{MATLAB/Simulink, Simscape Electrical}
+\begin{itemize}[leftmargin=0.15in, itemsep=1pt, topsep=1pt, parsep=0pt, partopsep=0pt]
+  \resumeItem{Modeled a DC--AC inverter drive for a vector-controlled 3-phase induction motor: hysteresis current control, dq$\rightarrow$abc transforms, an open-loop flux estimator from stator voltage and current, and a speed-loop transfer function.}
+  \resumeItem{Speed tracked \textbf{130 rad/s $\rightarrow$ $\sim$129.4 rad/s} in $\sim$0.2\,s, and flux angle $\theta_e$ was a sawtooth over $\pm\pi$.}
+\end{itemize}
+
+\resumeProject{IR Laser Level Sensor --- Analog Front-End}{PSpice for TI, STM32G473, Embedded C}
+\begin{itemize}[leftmargin=0.15in, itemsep=1pt, topsep=1pt, parsep=0pt, partopsep=0pt]
+  \resumeItem{Simulated the receiver in PSpice for TI: photodiode, OPA320 transimpedance amplifier, and MCU ADC. Monte Carlo, temperature, and AC analysis checked null balance, a $\pm 12.7^{\circ}$\hspace{0.35em}linear range, and per-unit calibration.}
+  \resumeItem{After the analog gain redesign, closed the loop on an STM32G473: 12-bit ADC/DMA at 1\,kHz, IR laser transmitter/receiver, PWM drive, EEPROM calibration, and closed-loop levelling.}
+\end{itemize}
+
+\resumeProject{Secure Firmware Delivery}{Rust, probe-rs, STM32}
+\begin{itemize}[leftmargin=0.15in, itemsep=1pt, topsep=1pt, parsep=0pt, partopsep=0pt]
+  \resumeItem{Flashed STM32 images from an AES-256-GCM vault through a Rust agent over ST-Link/SWD, decrypting only in memory, with license-gated sessions, SHA-256 checks, and RDP option bytes.}
+\end{itemize}
+
+\section{Achievements}
+\begin{itemize}[leftmargin=0.15in, label={}, itemsep=1pt, topsep=1pt, parsep=0pt, partopsep=0pt]
+  \small
+  \item \textbf{Intern of the Session} --- Statcon Electronics India Limited, selected among \textbf{20} interns.
+  \item \textbf{Top 100 Teams} --- Campus Beats Challenge (ZS Associates), selected from \textbf{7,000+} participating teams.
+\end{itemize}
+
+\end{document}
